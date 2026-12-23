@@ -1,0 +1,6 @@
+{
+  "name": "Shimu Rainbow Clock",
+  "description": "Live circular analog clock synchronized to Bangladesh time (Asia/Dhaka) with Bengali numerals, smooth 60-second red countdown ring, animated rainbow text, alarms, floating overlay, wallpaper preview, and complete downloadable Android Kotlin Studio project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

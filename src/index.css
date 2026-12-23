@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-bengali: 'Hind Siliguri', 'Outfit', system-ui, sans-serif;
+    --font-bengali-num: 'Baloo Da 2', 'Hind Siliguri', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: #09090b;
+    color: #f4f4f6;
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #09090b;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+.font-bengali-num {
+  font-family: var(--font-bengali-num);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Rainbow 7-color animated gradient text */
+@keyframes rainbow-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes subtle-glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 100, 130, 0.55)) drop-shadow(0 0 14px rgba(139, 92, 246, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.5));
+  }
+}
+
+.rainbow-text-animated {
+  background-image: linear-gradient(
+    90deg,
+    #a855f7 0%,
+    #6366f1 16%,
+    #3b82f6 33%,
+    #22c55e 50%,
+    #eab308 66%,
+    #f97316 83%,
+    #ef4444 100%
+  );
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-flow 4.2s linear infinite, subtle-glow-pulse 2.8s ease-in-out infinite;
+}
+
+.rainbow-text-static {
+  background-image: linear-gradient(
+    90deg,
+    #a855f7 0%,
+    #6366f1 16%,
+    #3b82f6 33%,
+    #22c55e 50%,
+    #eab308 66%,
+    #f97316 83%,
+    #ef4444 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sparkle-dot {
+  animation: sparkle-twinkle 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-text-animated,
+  .sparkle-dot {
+    animation: none;
+  }
+}
+
+/* Custom slim dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+/* Custom range sliders */
+input[type='range'].shimu-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type='range'].shimu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f4f4f6;
+  border: 2px solid #09090b;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type='range'].shimu-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].shimu-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f4f4f6;
+  border: 2px solid #09090b;
+  cursor: pointer;
+}
